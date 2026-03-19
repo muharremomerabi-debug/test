@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Wordle</title>
+</head>
+<body style="background:#121213; color:white; text-align:center;">
+  <h1>Wordle</h1>
+  <input id="guess" maxlength="5" placeholder="Tahmin gir">
+  <button onclick="check()">Gönder</button>
+  <p id="result"></p>
+
+<script>
+const word = "kral";
+
+function check(){
+  let guess = document.getElementById("guess").value.toLowerCase();
+  let result = "";
+
+  for(let i=0;i<word.length;i++){
+    if(guess[i] === word[i]) result += "🟩";
+    else if(word.includes(guess[i])) result += "🟨";
+    else result += "⬛";
+  }
+
+  document.getElementById("result").innerText = result;
+}
+</script>
+</body>
+</html>
